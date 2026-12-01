@@ -3,6 +3,13 @@
 
 class Weapon;
 
+class GameMaster {
+  public:
+    void inspectWeapon(const Weapon& weapon);
+
+  private:
+};
+
 class Player {
   public:
     Player(std::string name, int baseDamage) :
@@ -14,6 +21,7 @@ class Player {
     void attack(const Weapon& weapon);
 
     friend class Weapon;
+    friend class GameMaster;
 
   private:
     std::string m_name {};
@@ -37,6 +45,12 @@ class Weapon {
     int m_damage {};
 };
 
+void GameMaster::inspectWeapon(const Weapon& weapon)
+{
+    std::cout << "Weapon: " << weapon.m_name << std::endl;
+    std::cout << "Weapon damage: " << weapon.m_damage << std::endl;
+}
+
 void Player::attack(const Weapon& weapon)
 {
     // Knight attacks with Sword for 35 damage!
@@ -52,20 +66,24 @@ void Weapon::inspectOwner(const Player& player)
 
 int main()
 {
-    // Step #6: Restrict friendship to Player::attack().
-    // Investigate how friend member functions affect
-    // class declaration and definition ordering.
+    // Step #7: Investigate whether friendship is transitive.
+    // GameMaster is a friend of Player.
+    // Player::attack() is a friend of Weapon.
 
     Player player {"Knight", 10};
     Weapon sword {"Sword", 25};
+    GameMaster gm {};
 
     player.attack(sword);
     sword.inspectOwner(player);
+    gm.inspectWeapon(sword);
 
-    // Expected output:
+    // Intended output:
     // Knight attacks with Sword for 35 damage!
     // Owner: Knight
     // Base damage: 10
+    // Weapon: Sword
+    // Weapon damage: 25
 
     return 0;
 }
