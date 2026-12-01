@@ -35,7 +35,7 @@ class Player {
                   << m_baseDamage + weapon.m_damage << " damage!" << std::endl;
     }
 
-    friend class Weapon;
+    friend void Weapon::inspectOwner(const Player& player);
 
   private:
     std::string m_name {};
@@ -50,8 +50,9 @@ void Weapon::inspectOwner(const Player& player)
 
 int main()
 {
-    // Step #4: Establish mutual friendship between Player and Weapon.
-    // Allow both classes to access each other's private members.
+    // Step #5: Restrict friendship to a specific member function.
+    // Only Weapon::inspectOwner() should have access
+    // to Player's private members.
 
     Player player {"Knight", 10};
     Weapon sword {"Sword", 25};
