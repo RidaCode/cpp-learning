@@ -9,6 +9,8 @@ class Weapon {
     {
     }
 
+    friend class Player;
+
   private:
     std::string m_name {};
     int m_damage {};
@@ -36,10 +38,9 @@ class Player {
 
 int main()
 {
-    // Step #1: Implement the Weapon and Player classes.
-    // Keep all data members private.
-    // Do not use getters, setters, or friendship.
-    // Attempt to compile and examine the access errors.
+    // Step #2: Establish friendship between Player and Weapon.
+    // Allow Player to access Weapon's private members
+    // without exposing them publicly.
 
     Player player {"Knight", 10};
     Weapon sword {"Sword", 25};
