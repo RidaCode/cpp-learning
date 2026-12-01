@@ -35,6 +35,8 @@ class Player {
                   << m_baseDamage + weapon.m_damage << " damage!" << std::endl;
     }
 
+    friend class Weapon;
+
   private:
     std::string m_name {};
     int m_baseDamage {};
@@ -48,8 +50,8 @@ void Weapon::inspectOwner(const Player& player)
 
 int main()
 {
-    // Step #3: Investigate whether class friendship is reciprocal.
-    // Attempt to access Player's private members from Weapon.
+    // Step #4: Establish mutual friendship between Player and Weapon.
+    // Allow both classes to access each other's private members.
 
     Player player {"Knight", 10};
     Weapon sword {"Sword", 25};
@@ -57,7 +59,7 @@ int main()
     player.attack(sword);
     sword.inspectOwner(player);
 
-    // Intended output:
+    // Expected output:
     // Knight attacks with Sword for 35 damage!
     // Owner: Knight
     // Base damage: 10
