@@ -38,7 +38,7 @@ class Weapon {
 
     void inspectOwner(const Player& player);
 
-    friend void Player::attack(const Weapon& weapon);
+    friend Player;
 
   private:
     std::string m_name {};
@@ -66,9 +66,9 @@ void Weapon::inspectOwner(const Player& player)
 
 int main()
 {
-    // Step #7: Investigate whether friendship is transitive.
+    // Step #8: Investigate transitivity with full class friendship.
     // GameMaster is a friend of Player.
-    // Player::attack() is a friend of Weapon.
+    // Player is a friend of Weapon.
 
     Player player {"Knight", 10};
     Weapon sword {"Sword", 25};
