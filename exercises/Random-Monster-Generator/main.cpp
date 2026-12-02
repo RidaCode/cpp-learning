@@ -1,7 +1,13 @@
-/* e) Now we want to be able to print our monster so we can validate it’s
- * correct. Write two functions: One called getTypeString() that returns the
- * monster’s type as a string, and one called print() that matches the output in
- * the sample program below. */
+/* f) Now we can create a random monster generator. Let’s consider how our
+MonsterGenerator will work. Ideally, we’ll ask it to give us a Monster, and it
+will create a random one for us. Because MonsterGenerator doesn’t have any
+state, this is a good candidate for a namespace.
+
+Create a MonsterGenerator namespace. Create function within named generate().
+This should return a Monster.
+For now, make it return
+Monster{Monster::skeleton, "Bones", "*rattle*", 4};
+*/
 
 #include <iostream>
 #include <string>
@@ -67,14 +73,20 @@ class Monster {
     int m_hitPoints {};
 };
 
-// The following program should compile:
+namespace MonsterGenerator {
+Monster generate()
+{
+    return Monster {Monster::skeleton, "Bones", "*rattle*", 4};
+}
+} // namespace MonsterGenerator
+
+/* The following program should compile:
+and print:
+Bones the skeleton has 4 hit points and says *rattle* */
 int main()
 {
-    Monster skeleton {Monster::skeleton, "Bones", "*rattle*", 4};
-    skeleton.print();
-
-    Monster vampire {Monster::vampire, "Nibblez", "*hiss*", 0};
-    vampire.print();
+    Monster m {MonsterGenerator::generate()};
+    m.print();
 
     return 0;
 }
