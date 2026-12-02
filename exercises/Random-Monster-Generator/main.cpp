@@ -1,27 +1,26 @@
-/* b) Now, let’s create our Monster class. Our Monster will have 4 attributes
- * (member variables): a type (MonsterType), a name (std::string), a roar
- * (std::string) and the number of hit points (int).
+/* c) enum class MonsterType is specific to Monster so make MonsterType a nested
+ * unscoped enum inside Monster and rename it to Type.
  */
-
 #include <string>
-enum class MonsterType {
-    dragon,
-    goblin,
-    ogre,
-    orc,
-    skeleton,
-    troll,
-    vampire,
-    zombie,
-    maxMonsterTypes
-};
 
 class Monster {
+    enum Type {
+        dragon,
+        goblin,
+        ogre,
+        orc,
+        skeleton,
+        troll,
+        vampire,
+        zombie,
+        maxMonsterTypes
+    };
+
     // public:
     // private:
     std::string m_name {"????"};
     std::string m_roar {"????"};
-    MonsterType m_type {};
+    Type m_type {};
     int m_hitPoints {};
 };
 
