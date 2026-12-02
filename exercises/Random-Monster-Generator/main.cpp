@@ -114,7 +114,7 @@ Monster generate()
 {
     std::string_view name {getName(Random::get(0, 5))};
     std::string_view roar {getRoar(Random::get(0, 5))};
-    Monster::Type type {getType(Random::get(0, Monster::maxMonsterTypes))};
+    Monster::Type type {getType(Random::get(0, Monster::maxMonsterTypes - 1))};
     int hitPoints {Random::get(1, 100)};
 
     return Monster {type, name, roar, hitPoints};
