@@ -104,20 +104,10 @@ Monster::Type getType(int typeIdx)
 
     using enum Monster::Type;
 
-    if (typeIdx >= Monster::maxMonsterTypes)
-        return Monster::invalid;
+    if (typeIdx < 0 || typeIdx >= maxMonsterTypes)
+        return invalid;
 
-    switch (typeIdx) {
-    case 0:  return dragon;
-    case 1:  return goblin;
-    case 2:  return ogre;
-    case 3:  return orc;
-    case 4:  return skeleton;
-    case 5:  return troll;
-    case 6:  return vampire;
-    case 7:  return zombie;
-    default: return invalid;
-    }
+    return static_cast<Monster::Type>(typeIdx);
 }
 
 Monster generate()
