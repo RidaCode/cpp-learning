@@ -1,16 +1,10 @@
-/* g) Add two more functions to the MonsterGenerator namespace.
-
- * getName(int)
- * will take a number between 0 and 5 (inclusive) and return a name of your
- * choice.
-
- * getRoar(int) will also take a number between 0 and 5 (inclusive) and
- * return a roar of your choice.
- *
- * Also update your generate() function to call
- * getName(0) and getRoar(0).
+/* h) Now we’ll randomize our generated monster. Grab the “Random.h” code
+ * from 8.15 -- Global random numbers (Random.h) and save it as Random.h.
+ * Then use Random::get() to generate a random monster type, random name, random
+ * roar, and random hit points (between 1 and 100).
  */
 
+#include "Random.h"
 #include <iostream>
 #include <string>
 
@@ -18,6 +12,7 @@ class Monster {
 
   public:
     enum Type {
+        invalid,
         dragon,
         goblin,
         ogre,
@@ -82,17 +77,18 @@ std::string_view getName(int monsterName)
     switch (monsterName) {
     case 0:  return "Blarg";
     case 1:  return "Boba";
-    case 2:  return "tvJosh";
+    case 2:  return "TvJosh";
     case 3:  return "Obamna";
-    case 4:  return "penguin";
-    case 5:  return "sturdy";
+    case 4:  return "Penguin";
+    case 5:  return "Sturdy";
     default: return "????";
     }
 }
 
-std::string_view getRoar(int roar)
+std::string_view getRoar(int roarIdx)
 {
-    switch (roar) {
+
+    switch (roarIdx) {
     case 0:  return "*ROAR*";
     case 1:  return "Am coming to get you!";
     case 2:  return "You can't escape me!";
@@ -103,22 +99,40 @@ std::string_view getRoar(int roar)
     }
 }
 
+Monster::Type getType(int typeIdx)
+{
+
+    using enum Monster::Type;
+
+    if (typeIdx >= Monster::maxMonsterTypes)
+        return Monster::invalid;
+
+    switch (typeIdx) {
+    case 0:  return dragon;
+    case 1:  return goblin;
+    case 2:  return ogre;
+    case 3:  return orc;
+    case 4:  return skeleton;
+    case 5:  return troll;
+    case 6:  return vampire;
+    case 7:  return zombie;
+    default: return invalid;
+    }
+}
+
 Monster generate()
 {
-    std::string_view name {getName(0)};
-    std::string_view roar {getRoar(0)};
+    std::string_view name {getName(Random::get(0, 5))};
+    std::string_view roar {getRoar(Random::get(0, 5))};
+    Monster::Type type {getType(Random::get(0, Monster::maxMonsterTypes))};
+    int hitPoints {Random::get(1, 100)};
 
-    return Monster {Monster::skeleton, name, roar, 4};
+    return Monster {type, name, roar, hitPoints};
 }
 
 } // namespace MonsterGenerator
 
-/* The following program should compile:
- and print:
-
-Blarg the skeleton has 4 hit points and says *ROAR*
-Your name and sound will vary based on what you chose. */
-
+// The following program should compile :
 int main()
 {
     Monster m {MonsterGenerator::generate()};
