@@ -1,13 +1,15 @@
-/* f) Now we can create a random monster generator. Let’s consider how our
-MonsterGenerator will work. Ideally, we’ll ask it to give us a Monster, and it
-will create a random one for us. Because MonsterGenerator doesn’t have any
-state, this is a good candidate for a namespace.
+/* g) Add two more functions to the MonsterGenerator namespace.
 
-Create a MonsterGenerator namespace. Create function within named generate().
-This should return a Monster.
-For now, make it return
-Monster{Monster::skeleton, "Bones", "*rattle*", 4};
-*/
+ * getName(int)
+ * will take a number between 0 and 5 (inclusive) and return a name of your
+ * choice.
+
+ * getRoar(int) will also take a number between 0 and 5 (inclusive) and
+ * return a roar of your choice.
+ *
+ * Also update your generate() function to call
+ * getName(0) and getRoar(0).
+ */
 
 #include <iostream>
 #include <string>
@@ -74,15 +76,49 @@ class Monster {
 };
 
 namespace MonsterGenerator {
+
+std::string_view getName(int monsterName)
+{
+    switch (monsterName) {
+    case 0:  return "Blarg";
+    case 1:  return "Boba";
+    case 2:  return "tvJosh";
+    case 3:  return "Obamna";
+    case 4:  return "penguin";
+    case 5:  return "sturdy";
+    default: return "????";
+    }
+}
+
+std::string_view getRoar(int roar)
+{
+    switch (roar) {
+    case 0:  return "*ROAR*";
+    case 1:  return "Am coming to get you!";
+    case 2:  return "You can't escape me!";
+    case 3:  return "Run if you can!";
+    case 4:  return "QUAAAAACK!";
+    case 5:  return "Meoooooooooow!!!!";
+    default: return "????";
+    }
+}
+
 Monster generate()
 {
-    return Monster {Monster::skeleton, "Bones", "*rattle*", 4};
+    std::string_view name {getName(0)};
+    std::string_view roar {getRoar(0)};
+
+    return Monster {Monster::skeleton, name, roar, 4};
 }
+
 } // namespace MonsterGenerator
 
 /* The following program should compile:
-and print:
-Bones the skeleton has 4 hit points and says *rattle* */
+ and print:
+
+Blarg the skeleton has 4 hit points and says *ROAR*
+Your name and sound will vary based on what you chose. */
+
 int main()
 {
     Monster m {MonsterGenerator::generate()};
