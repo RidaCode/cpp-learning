@@ -1,7 +1,6 @@
 #include <iostream>
 #include <vector>
 
-// Implement printArray() here
 template <typename T>
 void printArray(const std::vector<T>& arr)
 {
@@ -13,15 +12,76 @@ void printArray(const std::vector<T>& arr)
                 std::cout << ' ';
             }
         }
+        std::cout << std::endl;
     }
+}
+
+/* Write a function template to search the array for the value that the user
+ * entered. If the value is in the array, return the index of that element. If
+ * the value is not in the array, return an appropriate value.
+ */
+
+template <typename T>
+void getIndexOfValue(int targetValue, const std::vector<T>& srcArr)
+{
+    for (size_t i = 0; i < srcArr.size(); i++) {
+        if (srcArr[i] == targetValue) {
+            std::cout << "The number " << targetValue << " has index " << i
+                      << std::endl;
+            return;
+        }
+    }
+    std::cout << "The number " << targetValue << " was not found" << std::endl;
+}
+
+void ignoreLine()
+{
+    std::cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
+}
+
+// returns true if extraction failed, false otherwise
+bool clearFailedExtraction()
+{
+    // Check for failed extraction
+    if (!std::cin) // If the previous extraction failed
+    {
+        if (std::cin.eof()) // If the stream was closed
+        {
+            std::exit(0); // Shut down the program now
+        }
+
+        // Let's handle the failure
+        std::cin.clear(); // Put us back in 'normal' operation mode
+        ignoreLine();     // And remove the bad input
+
+        return true;
+    }
+
+    return false;
+}
+
+int validateNumber()
+{
+    std::cout << "Enter a number between 1 and 9: ";
+
+    int enteredNumber {};
+    std::cin >> enteredNumber;
+
+    if (clearFailedExtraction() || enteredNumber > 9 || enteredNumber <= 0) {
+        return validateNumber();
+    }
+
+    return enteredNumber;
 }
 
 int main()
 {
-    std::vector arr {4, 6, 7, 3, 8, 2, 1, 9};
+    int validatedEnteredNumber {validateNumber()};
 
-    // Add your code here
-    printArray(arr); // use function template to print array
+    std::vector arr {4, 6, 7, 3, 8, 2, 1, 9};
+    printArray(arr);
+
+    getIndexOfValue(validatedEnteredNumber, arr);
 
     return 0;
 }
