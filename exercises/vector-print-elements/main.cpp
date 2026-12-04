@@ -21,8 +21,8 @@ void printArray(const std::vector<T>& arr)
  * the value is not in the array, return an appropriate value.
  */
 
-template <typename T>
-void getIndexOfValue(int targetValue, const std::vector<T>& srcArr)
+template <typename T, typename U>
+void getIndexOfValue(U targetValue, const std::vector<T>& srcArr)
 {
     for (size_t i = 0; i < srcArr.size(); i++) {
         if (srcArr[i] == targetValue) {
@@ -60,14 +60,15 @@ bool clearFailedExtraction()
     return false;
 }
 
-int validateNumber()
+double validateNumber()
 {
     std::cout << "Enter a number between 1 and 9: ";
 
-    int enteredNumber {};
+    double enteredNumber {};
     std::cin >> enteredNumber;
 
-    if (clearFailedExtraction() || enteredNumber > 9 || enteredNumber <= 0) {
+    if (clearFailedExtraction() || enteredNumber > 9.0
+        || enteredNumber <= 0.0) {
         return validateNumber();
     }
 
@@ -76,9 +77,9 @@ int validateNumber()
 
 int main()
 {
-    int validatedEnteredNumber {validateNumber()};
+    double validatedEnteredNumber {validateNumber()};
 
-    std::vector arr {4, 6, 7, 3, 8, 2, 1, 9};
+    std::vector arr {4.4, 6.6, 7.7, 3.3, 8.8, 2.2, 1.1, 9.9};
     printArray(arr);
 
     getIndexOfValue(validatedEnteredNumber, arr);
