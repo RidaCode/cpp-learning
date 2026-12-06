@@ -18,9 +18,8 @@ Hint: std::string_view is cheap to copy. */
 #include <vector>
 
 template <typename T, typename U>
-bool isValueInArray(std::vector<T> arr, U value)
+bool isValueInArray(const std::vector<T>& arr, const U& value)
 {
-    // bool found {};
     for (const auto& element : arr) {
         if (value == element) {
             return true;
