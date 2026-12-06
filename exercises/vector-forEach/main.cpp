@@ -16,6 +16,20 @@ Hint: std::string_view is cheap to copy. */
 #include <iostream>
 #include <string_view>
 #include <vector>
+
+template <typename T, typename U>
+bool isValueInArray(std::vector<T> arr, U value)
+{
+    // bool found {};
+    for (const auto& element : arr) {
+        if (value == element) {
+            return true;
+        }
+    }
+
+    return false;
+}
+
 int main()
 {
     std::vector<std::string_view> namesArr {"Alex", "Betty", "Caroline",
@@ -26,19 +40,14 @@ int main()
     std::string enteredName {};
     std::cin >> enteredName;
 
-    bool found {};
     std::cout << enteredName;
 
-    for (const auto& name : namesArr) {
-        if (enteredName == name) {
-            std::cout << " was found.";
-            found = true;
-            break;
-        }
+    if (isValueInArray(namesArr, enteredName)) {
+        std::cout << " was found.";
     }
-
-    if (!found)
+    else {
         std::cout << " was not found.";
+    }
 
     return 0;
 }
