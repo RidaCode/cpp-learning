@@ -12,9 +12,27 @@ struct Animal {
     int legs {};
 };
 
-void printAnimalsLegs(Animals::Type typeIdx, std::vector<Animal> arr)
+std::string_view getAnimalName(Animals::Type animalType)
 {
-    std::cout << arr[typeIdx].legs << std::endl;
+    using enum Animals::Type;
+
+    switch (animalType) {
+    case chicken:  return "Chicken";
+    case dog:      return "Dog";
+    case cat:      return "Cat";
+    case elephant: return "Elephant";
+    case duck:     return "Duck";
+    case snake:    return "Snake";
+    default:       return "Invalid Animal Type";
+    }
+}
+
+void printAnimalsLegs(
+    const Animals::Type typeIdx, const std::vector<Animal>& arr
+)
+{
+    std::cout << getAnimalName(typeIdx) << " has " << arr[typeIdx].legs
+              << " legs." << std::endl;
 }
 
 int main()
@@ -33,7 +51,7 @@ int main()
         && "Animals array != Animals::maxAnimals"
     );
 
-    printAnimalsLegs(Animals::chicken, animals);
+    printAnimalsLegs(Animals::elephant, animals);
 
     return 0;
 }
