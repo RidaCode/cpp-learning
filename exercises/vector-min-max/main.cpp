@@ -1,6 +1,6 @@
-#include <algorithm>
 #include <cassert>
 #include <iostream>
+#include <ranges>
 #include <utility>
 #include <vector>
 
@@ -64,9 +64,29 @@ void printMinMax(
               << std::endl;
 }
 
+std::vector<int> getUserInput()
+{
+    std::cout << "Enter numbers to add (use -1 to stop):";
+    std::string enteredString {};
+    std::getline(std::cin, enteredString);
+    std::vector<int> enteredNumbers {};
+
+    for (char c : enteredString) {
+        if (c == '-') {
+            break;
+        }
+
+        if (c >= '0' && c <= '9') {
+            enteredNumbers.push_back(c - '0');
+        }
+    }
+
+    return enteredNumbers;
+}
+
 int main()
 {
-    std::vector<int> v1 {3, 8, 2, 5, 7, 8, 3};
+    std::vector<int> v1 {getUserInput()};
 
     std::pair<int, int> idxMinMaxV1 {getIdxMinMaxPair(v1)};
     printMinMax(v1, idxMinMaxV1);
