@@ -18,14 +18,26 @@ std::string getRandomWord()
     return WordList::words[randomIdx];
 }
 
+std::string printUnderscores(size_t count)
+{
+    std::string str {};
+    // maybe of by one didn't check
+    for (size_t i = 0; i < count; i++) {
+        str.push_back('_');
+    }
+    return str;
+}
+
 int main()
 {
 
     std::cout << "Welcome to C++man (a variant of Hangman)" << std::endl;
     std::cout << "To win: guess the word.  To lose: run out of pluses."
               << std::endl;
+    std::string randomWord {getRandomWord()};
 
-    std::cout << "The word is: " << getRandomWord() << std::endl;
+    std::cout << "The word is: " << printUnderscores(randomWord.length())
+              << std::endl;
 
     return 0;
 }
