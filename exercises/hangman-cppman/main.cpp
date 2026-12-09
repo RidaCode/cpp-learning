@@ -12,7 +12,7 @@ std::vector<std::string> words {"broccoli",  "account", "almost",
 std::string getRandomWord()
 {
     size_t randomIdx {
-        Random::get(static_cast<size_t>(0), WordList::words.size())
+        Random::get(static_cast<size_t>(0), WordList::words.size() - 1)
     };
 
     return WordList::words[randomIdx];
