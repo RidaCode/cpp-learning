@@ -21,31 +21,20 @@ std::pair<T, T> getValueMinMaxPair(const std::vector<T>& arr)
 };
 
 template <typename T>
-std::pair<int, int> getIdxMinMaxPair(
-    const std::vector<T>& arr, const std::pair<T, T>& valuePairMinMax
-)
+std::pair<size_t, size_t> getIdxMinMaxPair(const std::vector<T>& arr)
 {
-    std::pair<int, int> idxPairMinMax {};
-    bool minFound {};
-    bool maxFound {};
+    size_t minIdx {};
+    size_t maxIdx {};
 
-    for (size_t i = 0; i < arr.size(); i++) {
-        if (arr[i] != valuePairMinMax.first && !minFound) {
-            ++idxPairMinMax.first;
-        }
-        else if (arr[i] == valuePairMinMax.first) {
-            minFound = true;
-        }
+    for (size_t i = 1; i < arr.size(); i++) {
+        if (arr[i] < arr[minIdx])
+            minIdx = i;
 
-        if (arr[i] != valuePairMinMax.second && !maxFound) {
-            ++idxPairMinMax.second;
-        }
-        else if (arr[i] == valuePairMinMax.second) {
-            maxFound = true;
-        }
+        if (arr[i] > arr[maxIdx])
+            maxIdx = i;
     }
 
-    return idxPairMinMax;
+    return {minIdx, maxIdx};
 }
 
 template <typename T>
@@ -73,7 +62,7 @@ int main()
     std::vector<int> v1 {3, 8, 2, 5, 7, 8, 3};
 
     std::pair<int, int> valueMinMaxV1 {getValueMinMaxPair(v1)};
-    std::pair<int, int> idxMinMaxV1 {getIdxMinMaxPair(v1, valueMinMaxV1)};
+    std::pair<int, int> idxMinMaxV1 {getIdxMinMaxPair(v1)};
     printMinMax(v1, valueMinMaxV1, idxMinMaxV1);
 
     std::cout << std::endl;
@@ -81,7 +70,7 @@ int main()
     std::vector<double> v2 {5.5, 2.7, 3.3, 7.6, 1.2, 8.8, 6.6};
 
     std::pair<double, double> valueMinMaxV2 {getValueMinMaxPair(v2)};
-    std::pair<int, int> idxMinMaxV2 {getIdxMinMaxPair(v2, valueMinMaxV2)};
+    std::pair<int, int> idxMinMaxV2 {getIdxMinMaxPair(v2)};
     printMinMax(v2, valueMinMaxV2, idxMinMaxV2);
     //
     return 0;
