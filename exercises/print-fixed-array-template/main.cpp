@@ -1,5 +1,6 @@
 #include <array>
 #include <iostream>
+#include <ranges>
 
 /* When run, it should print:
 
@@ -11,16 +12,12 @@ void printArray(std::array<T, N> arr)
 {
     static_assert(N != 0);
 
-    size_t idx {};
-    std::cout << "The array (";
-    for (T e : arr) {
-        if (idx != 0)
-            std::cout << ", ";
+    std::cout << '(';
+    std::cout << arr[0];
+    for (T val : std::views::drop(arr, 1)) {
+        std::cout << ", " << val;
+    };
 
-        std::cout << e;
-
-        idx++;
-    }
     std::cout << ") has length ";
     std::cout << arr.size();
     std::cout << std::endl;
