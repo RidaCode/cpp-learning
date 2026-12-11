@@ -14,10 +14,10 @@ void printArray(std::array<T, N> arr)
     size_t idx {};
     std::cout << "The array (";
     for (T e : arr) {
-        std::cout << e;
-
-        if (idx < arr.size() - 1)
+        if (idx != 0)
             std::cout << ", ";
+
+        std::cout << e;
 
         idx++;
     }
