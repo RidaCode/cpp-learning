@@ -8,7 +8,7 @@ The array (1, 4, 9, 16) has length 4
 The array (h, e, l, l, o) has length 5 */
 
 template <typename T, size_t N>
-void printArray(std::array<T, N> arr)
+void printArray(const std::array<T, N>& arr)
 {
     static_assert(N != 0);
 
