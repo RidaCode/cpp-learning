@@ -16,8 +16,7 @@ void printCharsInReverse(const char str[])
         str++;
     }
 
-    while (str != begin) {
-        str--;
+    while (str-- != begin) {
         std::cout << *str;
     }
 }
