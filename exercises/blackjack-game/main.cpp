@@ -127,6 +127,12 @@ struct Player {
     int score {};
 };
 
+void printScores(Player& player, Player& dealer)
+{
+    std::cout << "The dealer is showing: " << dealer.score << std::endl;
+    std::cout << "You have score: " << player.score << std::endl;
+}
+
 bool playerDrawedHigherScore(Player& player, Player& dealer, Deck& deck)
 {
 
@@ -138,6 +144,8 @@ bool playerDrawedHigherScore(Player& player, Player& dealer, Deck& deck)
     Card dealerCard1 {deck.dealCard()};
     dealer.score += dealerCard1.value();
 
+    printScores(player, dealer);
+
     return player.score > dealer.score;
 }
 
@@ -148,9 +156,6 @@ int main()
 
     Player player {};
     Player dealer {};
-
-    std::cout << "The dealer is showing: " << dealer.score << std::endl;
-    std::cout << "You have score: " << player.score << std::endl;
 
     if (playerDrawedHigherScore(player, dealer, deck)) {
         std::cout << "You win!" << std::endl;
