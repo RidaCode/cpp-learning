@@ -123,15 +123,42 @@ class Deck {
     size_t m_nextCard {};
 };
 
+struct Player {
+    int score {};
+};
+
+bool playerDrawedHigherScore(Player& player, Player& dealer, Deck& deck)
+{
+
+    Card playerCard1 {deck.dealCard()};
+    Card playerCard2 {deck.dealCard()};
+    player.score += playerCard1.value();
+    player.score += playerCard2.value();
+
+    Card dealerCard1 {deck.dealCard()};
+    dealer.score += dealerCard1.value();
+
+    return player.score > dealer.score;
+}
+
 int main()
 {
     Deck deck {};
-    std::cout << deck.dealCard() << ' ' << deck.dealCard() << ' '
-              << deck.dealCard() << '\n';
-
     deck.shuffle();
-    std::cout << deck.dealCard() << ' ' << deck.dealCard() << ' '
-              << deck.dealCard() << '\n';
+
+    Player player {};
+    Player dealer {};
+
+    if (playerDrawedHigherScore(player, dealer, deck)) {
+        std::cout << "The dealer is showing: " << dealer.score << std::endl;
+        std::cout << "You have score: " << player.score << std::endl;
+        std::cout << "You win!" << std::endl;
+    }
+    else {
+        std::cout << "The dealer is showing: " << dealer.score << std::endl;
+        std::cout << "You have score: " << player.score << std::endl;
+        std::cout << "You lost!" << std::endl;
+    }
 
     return 0;
 }
