@@ -149,14 +149,13 @@ int main()
     Player player {};
     Player dealer {};
 
+    std::cout << "The dealer is showing: " << dealer.score << std::endl;
+    std::cout << "You have score: " << player.score << std::endl;
+
     if (playerDrawedHigherScore(player, dealer, deck)) {
-        std::cout << "The dealer is showing: " << dealer.score << std::endl;
-        std::cout << "You have score: " << player.score << std::endl;
         std::cout << "You win!" << std::endl;
     }
     else {
-        std::cout << "The dealer is showing: " << dealer.score << std::endl;
-        std::cout << "You have score: " << player.score << std::endl;
         std::cout << "You lost!" << std::endl;
     }
 
