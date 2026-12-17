@@ -178,26 +178,21 @@ bool requstPlayerInput()
 // NOTE: we want to come out anybody bust or not
 Player* getBustedPlayer(Player& player, Player& dealer, Deck& deck)
 {
-    bool busted {};
-    Player* bustedPlayer {nullptr};
+    if (player.score > Settings::playerBust) {
+        return &player;
+    }
 
-    while (!busted) {
-        bool hit {requstPlayerInput()}; // NOTE: true hit, false stand
-        busted = (hit && playerDraw(player, deck));
-
-        if (busted) {
-            bustedPlayer = &player;
-            continue;
-        }
-
-        busted = dealerDraw(dealer, deck);
-
-        if (busted) {
-            bustedPlayer = &dealer;
+    while (requstPlayerInput()) {
+        if (playerDraw(player, deck)) {
+            return &player;
         }
     }
 
-    return bustedPlayer;
+    if (dealerDraw(dealer, deck)) {
+        return &dealer;
+    }
+
+    return nullptr;
 }
 
 bool playerLost(Player& player, Player& dealer, Deck& deck)
@@ -217,7 +212,7 @@ bool playerLost(Player& player, Player& dealer, Deck& deck)
     bustedPlayer = getBustedPlayer(player, dealer, deck);
 
     if (bustedPlayer == nullptr) {
-        return player.score > dealer.score;
+        return player.score <= dealer.score;
     }
 
     if (bustedPlayer == &dealer) {
