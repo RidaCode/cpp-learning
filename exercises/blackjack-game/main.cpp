@@ -79,12 +79,9 @@ struct Card {
 
 class Deck {
   public:
-    /*     default constructor should initialize the array of cards. You can use
-     * a ranged-for loop similar to the one in the main() function of the prior
-     * example to traverse through all the suits and ranks. */
     Deck()
     {
-        // implment
+
         size_t idx {};
         for (auto suit : Card::allSuits) {
             for (auto rank : Card::allRanks) {
@@ -94,13 +91,8 @@ class Deck {
         }
     }
 
-    /*     add a dealCard() function that returns the next card in the Deck by
-     * value. Since std::array is a fixed-size array, think about how you will
-     * keep track of where the next card is. This function should assert out if
-     * it is called when the Deck has gone through all the cards. */
     Card dealCard()
     {
-        // implement
         assert(
             !(m_nextCard == (m_cards.size() - 1))
             && "The deck has gone through all the cards"
@@ -109,11 +101,8 @@ class Deck {
         return m_cards[m_nextCard++];
     }
 
-    /* write a shuffle() member function that shuffles the deck. To make this
-     * easy, we will enlist the help of std::shuffle */
     void shuffle()
     {
-        // implement
         std::shuffle(m_cards.begin(), m_cards.end(), Random::mt);
     }
 
