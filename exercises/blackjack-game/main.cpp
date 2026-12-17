@@ -136,7 +136,7 @@ bool dealerDraw(Player& dealer, Deck& deck)
                   << ".  They now have: " << dealer.score << std::endl;
     }
 
-    if (dealer.score > 21) {
+    if (dealer.score > Settings::playerBust) {
         std::cout << "The dealer went bust!" << std::endl;
         return true;
     }
@@ -152,7 +152,7 @@ bool playerDraw(Player& player, Deck& deck)
     std::cout << "You were dealt " << playerCard
               << ".  You now have:  " << player.score << std::endl;
 
-    if (player.score > 21) {
+    if (player.score > Settings::playerBust) {
         std::cout << "You went bust!" << std::endl;
         return true;
     }
