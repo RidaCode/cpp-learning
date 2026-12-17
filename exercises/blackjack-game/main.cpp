@@ -127,12 +127,26 @@ void printScores(Player& player, Player& dealer)
     std::cout << "You have score: " << player.score << std::endl;
 }
 
+void handleScoreIncrease(const Card& card, Player& player)
+{
+    bool aceCard = (card.value() == 11);
+    bool willBust {player.score + card.value() > Settings::playerBust};
+
+    if (aceCard && willBust) {
+        ++player.score;
+    }
+    else {
+        player.score += card.value();
+    }
+}
+
 bool dealerDraw(Player& dealer, Deck& deck)
 {
     while (dealer.score < Settings::dealerStop) {
-        Card dealerCard {deck.dealCard()};
-        dealer.score += dealerCard.value();
-        std::cout << "The dealer flips a " << dealerCard
+        Card card {deck.dealCard()};
+        handleScoreIncrease(card, dealer);
+
+        std::cout << "The dealer flips a " << card
                   << ".  They now have: " << dealer.score << std::endl;
     }
 
@@ -144,12 +158,15 @@ bool dealerDraw(Player& dealer, Deck& deck)
     return false;
 }
 
-bool playerDraw(Player& player, Deck& deck)
+bool playerDraw(Player& player, [[maybe_unused]] Deck& deck)
 {
-    Card playerCard {deck.dealCard()};
-    player.score += playerCard.value();
+    /* an ace defaults to 11 and drops to 1 only if 11 would push the total over
+     21 */
+    Card card {Card::ace, Card::clubs};
+    // Card card {deck.dealCard()};
+    handleScoreIncrease(card, player);
 
-    std::cout << "You were dealt " << playerCard
+    std::cout << "You were dealt " << card
               << ".  You now have:  " << player.score << std::endl;
 
     if (player.score > Settings::playerBust) {
