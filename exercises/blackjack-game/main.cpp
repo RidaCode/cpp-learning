@@ -138,13 +138,69 @@ bool dealerDraw(Player& dealer, Deck& deck)
 
     if (dealer.score > 21) {
         std::cout << "The dealer went bust!" << std::endl;
-        return false;
+        return true;
     }
 
-    return true;
+    return false;
 }
 
-bool playerDrawedHigherScore(Player& player, Player& dealer, Deck& deck)
+bool playerDraw(Player& player, Deck& deck)
+{
+    Card playerCard {deck.dealCard()};
+    player.score += playerCard.value();
+
+    std::cout << "You were dealt " << playerCard
+              << ".  You now have:  " << player.score << std::endl;
+
+    if (player.score > 21) {
+        std::cout << "You went bust!" << std::endl;
+        return true;
+    }
+
+    return false;
+}
+
+bool requstPlayerInput()
+{
+    std::cout << "(h) to hit, or (s) to stand: ";
+    char option {};
+    std::cin >> option;
+
+    if (option == 'h')
+        return true;
+
+    if (option == 's')
+        return false;
+
+    return requstPlayerInput();
+}
+
+// NOTE: we want to come out anybody bust or not
+Player* getBustedPlayer(Player& player, Player& dealer, Deck& deck)
+{
+    bool busted {};
+    Player* bustedPlayer {nullptr};
+
+    while (!busted) {
+        bool hit {requstPlayerInput()}; // NOTE: true hit, false stand
+        busted = (hit && playerDraw(player, deck));
+
+        if (busted) {
+            bustedPlayer = &player;
+            continue;
+        }
+
+        busted = dealerDraw(dealer, deck);
+
+        if (busted) {
+            bustedPlayer = &dealer;
+        }
+    }
+
+    return bustedPlayer;
+}
+
+bool playerLost(Player& player, Player& dealer, Deck& deck)
 {
 
     Card playerCard1 {deck.dealCard()};
@@ -157,10 +213,18 @@ bool playerDrawedHigherScore(Player& player, Player& dealer, Deck& deck)
 
     printScores(player, dealer);
 
-    if (dealerDraw(dealer, deck))
-        return true;
+    Player* bustedPlayer {nullptr};
+    bustedPlayer = getBustedPlayer(player, dealer, deck);
 
-    return player.score > dealer.score;
+    if (bustedPlayer == nullptr) {
+        return player.score > dealer.score;
+    }
+
+    if (rustedPlayer == &dealer) {
+        return false;
+    }
+
+    return true;
 }
 
 int main()
@@ -171,11 +235,11 @@ int main()
     Player player {};
     Player dealer {};
 
-    if (playerDrawedHigherScore(player, dealer, deck)) {
-        std::cout << "You win!" << std::endl;
+    if (playerLost(player, dealer, deck)) {
+        std::cout << "You lost!" << std::endl;
     }
     else {
-        std::cout << "You lost!" << std::endl;
+        std::cout << "You win!" << std::endl;
     }
 
     return 0;
