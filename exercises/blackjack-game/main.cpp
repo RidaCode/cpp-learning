@@ -220,7 +220,7 @@ bool playerLost(Player& player, Player& dealer, Deck& deck)
         return player.score > dealer.score;
     }
 
-    if (rustedPlayer == &dealer) {
+    if (bustedPlayer == &dealer) {
         return false;
     }
 
