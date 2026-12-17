@@ -160,10 +160,7 @@ bool dealerDraw(Player& dealer, Deck& deck)
 
 bool playerDraw(Player& player, [[maybe_unused]] Deck& deck)
 {
-    /* an ace defaults to 11 and drops to 1 only if 11 would push the total over
-     21 */
     Card card {Card::ace, Card::clubs};
-    // Card card {deck.dealCard()};
     handleScoreIncrease(card, player);
 
     std::cout << "You were dealt " << card
@@ -192,7 +189,6 @@ bool requstPlayerInput()
     return requstPlayerInput();
 }
 
-// NOTE: we want to come out anybody bust or not
 Player* getBustedPlayer(Player& player, Player& dealer, Deck& deck)
 {
     if (player.score > Settings::playerBust) {
