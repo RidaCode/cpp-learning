@@ -158,9 +158,9 @@ bool dealerDraw(Player& dealer, Deck& deck)
     return false;
 }
 
-bool playerDraw(Player& player, [[maybe_unused]] Deck& deck)
+bool playerDraw(Player& player, Deck& deck)
 {
-    Card card {Card::ace, Card::clubs};
+    Card card {deck.dealCard()};
     handleScoreIncrease(card, player);
 
     std::cout << "You were dealt " << card
