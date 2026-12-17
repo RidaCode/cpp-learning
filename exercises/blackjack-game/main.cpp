@@ -3,6 +3,11 @@
 #include <cassert>
 #include <iostream>
 
+namespace Settings {
+static constexpr const int playerBust {21};
+static constexpr const int dealerStop {17};
+} // namespace Settings
+
 struct Card {
     enum Rank {
         ace,
@@ -122,6 +127,23 @@ void printScores(Player& player, Player& dealer)
     std::cout << "You have score: " << player.score << std::endl;
 }
 
+bool dealerDraw(Player& dealer, Deck& deck)
+{
+    while (dealer.score < Settings::dealerStop) {
+        Card dealerCard {deck.dealCard()};
+        dealer.score += dealerCard.value();
+        std::cout << "The dealer flips a " << dealerCard
+                  << ".  They now have: " << dealer.score << std::endl;
+    }
+
+    if (dealer.score > 21) {
+        std::cout << "The dealer went bust!" << std::endl;
+        return false;
+    }
+
+    return true;
+}
+
 bool playerDrawedHigherScore(Player& player, Player& dealer, Deck& deck)
 {
 
@@ -134,6 +156,9 @@ bool playerDrawedHigherScore(Player& player, Player& dealer, Deck& deck)
     dealer.score += dealerCard1.value();
 
     printScores(player, dealer);
+
+    if (dealerDraw(dealer, deck))
+        return true;
 
     return player.score > dealer.score;
 }
