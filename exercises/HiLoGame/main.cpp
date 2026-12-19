@@ -40,7 +40,7 @@ int requestGuessNumber(int guessCount)
 {
     std::cout << "Guess #" << guessCount << ": ";
 
-    int enteredGuessNumber{};
+    int enteredGuessNumber {};
     std::cin >> enteredGuessNumber;
 
     return enteredGuessNumber;
@@ -64,7 +64,7 @@ void startGame(int maxGueses);
 void requestRestartGame(int maxGuesses)
 {
     std::cout << "Would you like to play again (y/n)? ";
-    char answer{};
+    char answer {};
     std::cin >> answer;
 
     if (hasInvalidInStream()) {
@@ -72,12 +72,8 @@ void requestRestartGame(int maxGuesses)
     }
 
     switch (answer) {
-    case 'y':
-        startGame(maxGuesses);
-        break;
-    case 'n':
-        std::exit(EXIT_SUCCESS);
-        break;
+    case 'y': startGame(maxGuesses); break;
+    case 'n': std::exit(EXIT_SUCCESS); break;
     default:
         std::cout << "Entered invalid choice, choose y/n\n";
         clearStream();
@@ -92,17 +88,17 @@ int getRandomNumber()
     std::mt19937 gen(rd());
 
     std::uniform_int_distribution distrb(1, 100);
-    int rng{distrb(gen)};
+    int rng {distrb(gen)};
 
     return rng;
 }
 
 void startGame(int maxGueses)
 {
-    int rng{getRandomNumber()};
+    int rng {getRandomNumber()};
 
     for (int i = 1; i <= maxGueses; ++i) {
-        int enteredGuess{requestGuessNumber(i)};
+        int enteredGuess {requestGuessNumber(i)};
 
         if (hasInvalidInStream() || enteredGuess < 1 || enteredGuess > 100) {
             --i;
@@ -126,7 +122,7 @@ void startGame(int maxGueses)
 
 int main()
 {
-    static constexpr int maxGueses{7};
+    static constexpr int maxGueses {7};
     std::cout << "Let's play a game. I'm thinking of a number between 1 and "
                  "100. You have "
               << maxGueses << " tries to guess what it is.\n";
