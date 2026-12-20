@@ -16,7 +16,7 @@ int main()
     int idx {};
     while (idx < length) {
         std::cout << "Enter name #" << idx + 1 << ": ";
-        std::cin >> names[idx++];
+        std::getline(std::cin >> std::ws, names[idx++]);
     }
 
     // sort names by alphabitic order
