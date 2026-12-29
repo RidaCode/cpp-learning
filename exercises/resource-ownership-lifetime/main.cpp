@@ -21,6 +21,14 @@ class Owner {
     {
     }
 
+    Owner& operator=(const Owner& other)
+    {
+        // One statement here
+        *m_ptr = *other.m_ptr;
+
+        return *this;
+    }
+
     int getValue() const
     {
         return *m_ptr;
@@ -38,20 +46,9 @@ class Owner {
 int main()
 {
     Owner a {42};
+    Owner b {100};
 
-    {
-        Owner b {a};
-
-        std::cout << "a value: " << a.getValue() << '\n';
-        std::cout << "b value: " << b.getValue() << '\n';
-
-        std::cout << "a address: " << a.getAddress() << '\n';
-        std::cout << "b address: " << b.getAddress() << '\n';
-    }
-
-    std::cout << "b has been destroyed\n";
-
-    std::cout << "a value: " << a.getValue() << '\n';
+    b = a;
 
     return 0;
 }
