@@ -17,7 +17,7 @@ class Owner {
 
     // Copy constructor
     Owner(const Owner& other) :
-        m_ptr {new int {*other.m_ptr}}
+        m_ptr {other.m_ptr ? new int {*other.m_ptr} : nullptr}
     {
     }
 
@@ -31,8 +31,32 @@ class Owner {
     // Copy assigment
     Owner& operator=(const Owner& other)
     {
-        // One statement here
-        *m_ptr = *other.m_ptr;
+        if (this == &other)
+            return *this;
+
+        if (m_ptr && other.m_ptr) {
+            *m_ptr = *other.m_ptr;
+        }
+        else if (m_ptr && !other.m_ptr) {
+            delete m_ptr;
+            m_ptr = nullptr;
+        }
+        else if (!m_ptr && other.m_ptr) {
+            m_ptr = new int {*other.m_ptr};
+        }
+
+        return *this;
+    }
+
+    // Move assigment
+    Owner& operator=(Owner&& other) noexcept
+    {
+        if (this == &other)
+            return *this;
+
+        delete m_ptr;
+        m_ptr = other.m_ptr;
+        other.m_ptr = nullptr;
 
         return *this;
     }
@@ -54,17 +78,7 @@ class Owner {
 int main()
 {
     Owner a {42};
-
-    std::cout << "Before move:\n";
-    std::cout << "a: " << a.getAddress() << '\n';
-
     Owner b {std::move(a)};
-
-    std::cout << "After move:\n";
-    std::cout << "a: " << a.getAddress() << '\n';
-    std::cout << "b: " << b.getAddress() << '\n';
-
-    std::cout << "Value: " << b.getValue() << '\n';
-
+    Owner c {a};
     return 0;
 }
