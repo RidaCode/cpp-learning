@@ -21,6 +21,14 @@ class Owner {
     {
     }
 
+    // Move constructor
+    Owner(Owner&& other) noexcept :
+        m_ptr {other.m_ptr}
+    {
+        other.m_ptr = nullptr;
+    }
+
+    // Copy assigment
     Owner& operator=(const Owner& other)
     {
         // One statement here
@@ -46,9 +54,17 @@ class Owner {
 int main()
 {
     Owner a {42};
-    Owner b {100};
 
-    b = a;
+    std::cout << "Before move:\n";
+    std::cout << "a: " << a.getAddress() << '\n';
+
+    Owner b {std::move(a)};
+
+    std::cout << "After move:\n";
+    std::cout << "a: " << a.getAddress() << '\n';
+    std::cout << "b: " << b.getAddress() << '\n';
+
+    std::cout << "Value: " << b.getValue() << '\n';
 
     return 0;
 }
