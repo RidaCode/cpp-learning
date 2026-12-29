@@ -15,6 +15,12 @@ class Owner {
         delete m_ptr;
     }
 
+    // Copy constructor
+    Owner(const Owner& other) :
+        m_ptr {new int {*other.m_ptr}}
+    {
+    }
+
     int getValue() const
     {
         return *m_ptr;
@@ -31,16 +37,21 @@ class Owner {
 
 int main()
 {
-    std::cout << "Entering main\n";
+    Owner a {42};
 
     {
-        Owner a {42};
+        Owner b {a};
 
-        std::cout << "Value: " << a.getValue() << '\n';
-        std::cout << "Address: " << a.getAddress() << '\n';
+        std::cout << "a value: " << a.getValue() << '\n';
+        std::cout << "b value: " << b.getValue() << '\n';
+
+        std::cout << "a address: " << a.getAddress() << '\n';
+        std::cout << "b address: " << b.getAddress() << '\n';
     }
 
-    std::cout << "Leaving main\n";
+    std::cout << "b has been destroyed\n";
+
+    std::cout << "a value: " << a.getValue() << '\n';
 
     return 0;
 }
